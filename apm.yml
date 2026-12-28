@@ -1,0 +1,17 @@
+# The marketplace: which plugins this repository offers. `make pack` turns it into
+# .claude-plugin/marketplace.json. Each plugin's version and description come from its own apm.yml.
+name: cvandijck
+version: 0.1.0
+description: Christophe's personal agent skills, as Claude Code plugins.
+license: MIT
+marketplace:
+  owner:
+    name: Christophe Van Dijck
+    url: https://github.com/cvandijck
+  versioning:
+    strategy: per_package
+  outputs:
+    claude: {}
+  packages:
+    - name: way-of-working
+      source: ./plugins/way-of-working

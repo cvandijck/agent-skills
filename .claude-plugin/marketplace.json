@@ -1,0 +1,15 @@
+{
+  "name": "cvandijck",
+  "owner": {
+    "name": "Christophe Van Dijck",
+    "url": "https://github.com/cvandijck"
+  },
+  "plugins": [
+    {
+      "name": "way-of-working",
+      "description": "Way of working: pick a session's work, review a pull request, wrap up a session.",
+      "version": "0.1.0",
+      "source": "./plugins/way-of-working"
+    }
+  ]
+}

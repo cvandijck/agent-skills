@@ -1,0 +1,2 @@
+# Bundles that `apm pack` writes; projects install from the repository itself.
+build/

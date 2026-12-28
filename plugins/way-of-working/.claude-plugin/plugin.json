@@ -1,9 +1,15 @@
 {
   "name": "way-of-working",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Way of working: pick a session's work, review a pull request, wrap up a session.",
   "author": {
     "name": "Christophe Van Dijck"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "mattpocock-skills",
+      "marketplace": "claude-plugins-official"
+    }
+  ]
 }

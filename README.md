@@ -1,12 +1,14 @@
 # agent-skills
 
-Christophe's personal agent skills, kept in one place and installed in every project as [Claude Code plugins](https://code.claude.com/docs/en/plugins/install.md). [APM](https://microsoft.github.io/apm/) generates the plugin and marketplace manifests from the `apm.yml` files.
+Christophe's personal agent skills, kept in one place and installed in every project as [Claude Code plugins](https://code.claude.com/docs/en/plugins/install.md). [APM](https://microsoft.github.io/apm/) generates the plugin and marketplace manifests from the `apm.yml` files. APM can't express dependencies between Claude plugins, so those are in `claude-extras.json`, which `make pack` adds to the manifests.
 
 | Plugin | Skills |
 | --- | --- |
 | `way-of-working` | `/way-of-working:next` picks the session's work, `/way-of-working:auto-review` reviews a pull request, `/way-of-working:wrap-up` records what a session settled |
 
 The `way-of-working` skills work with the labels, documents and release steps of projects made from [cookiecutter-python](https://github.com/cvandijck/cookiecutter-python). In other repositories they use what is there.
+
+`way-of-working` requires Matt Pocock's [`mattpocock-skills`](https://github.com/mattpocock/skills) plugin, whose `grilling` and `domain-modeling` skills the workflow uses to refine issues. Without it, `way-of-working` does not load.
 
 ## Install
 
@@ -17,12 +19,14 @@ claude plugin marketplace add cvandijck/agent-skills
 claude plugin install way-of-working@cvandijck
 ```
 
+This also installs `mattpocock-skills` from Anthropic's official marketplace. If Claude Code reports that marketplace as missing, run `claude plugin marketplace add anthropics/claude-plugins-official` and install again.
+
 Then turn on auto-update: `/plugin` → **Marketplaces** → `cvandijck`.
 
 For cloud sessions, once per claude.ai account:
 
-1. Open [Customize > Plugins](https://claude.ai/customize/plugins) and choose **Add > Add marketplace**.
-2. Enter `cvandijck/agent-skills`, then add `way-of-working` from it.
+1. Open [Customize > Plugins](https://claude.ai/customize/plugins) and add `mattpocock-skills` from **Discover**. It is not added automatically here.
+2. Choose **Add > Add marketplace**, enter `cvandijck/agent-skills`, then add `way-of-working` from it.
 3. Turn on **Sync automatically** for the marketplace.
 
 ## Change a skill

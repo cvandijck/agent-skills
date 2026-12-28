@@ -8,10 +8,11 @@ BASE ?= origin/main
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 18
 
-pack: ## Generate the plugin and marketplace manifests from the apm.yml files
+pack: ## Generate the plugin and marketplace manifests from the apm.yml files and claude-extras.json
 	@set -e; for plugin in $(PLUGINS); do (cd $$plugin && $(APM) pack --force --offline); done
 	@$(APM) pack --offline --check-versions
 	@$(APM) pack --offline
+	@uv run --no-project scripts/add_claude_extras.py
 
 check: pack ## Fail when a committed manifest is stale or a skill hides Unicode characters
 	@test -z "$$(git status --porcelain -- .claude-plugin 'plugins/*/.claude-plugin')" || { echo 'error: stale manifests; commit what `make pack` generated'; exit 1; }

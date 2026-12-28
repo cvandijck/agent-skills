@@ -1,0 +1,12 @@
+{
+  "marketplace": {
+    "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"]
+  },
+  "plugins": {
+    "way-of-working": {
+      "dependencies": [
+        { "name": "mattpocock-skills", "marketplace": "claude-plugins-official" }
+      ]
+    }
+  }
+}

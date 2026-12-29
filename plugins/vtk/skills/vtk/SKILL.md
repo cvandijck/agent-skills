@@ -9,9 +9,8 @@ description: Use VTK from Python - NumPy arrays in and out of VTK with shared me
 
 VTK has thousands of classes, and names or signatures from memory are often wrong. In order of preference:
 
-1. **The VTK MCP server**, when its tools (`vtk_get_class_info`, `vtk_search_classes`, `validate_vtk_code`, ...) are available: search a class by what it does, read a signature, and check a script before running it. If they are not, [mcp.md](references/mcp.md) says how the owner can add them; carry on without.
-2. **The installed version itself**: `help(vtkCutter.SetCutFunction)`, or `vtkmodules/<module>.pyi` in the site-packages for a whole class.
-3. The [examples](https://examples.vtk.org/site/Python/) for how classes work together.
+1. **The installed version itself**: `help(vtkCutter.SetCutFunction)`, or `vtkmodules/<module>.pyi` in the site-packages for a whole class.
+2. The [examples](https://examples.vtk.org/site/Python/) for how classes work together.
 
 ## Rules that prevent most bugs
 
@@ -27,7 +26,6 @@ VTK has thousands of classes, and names or signatures from memory are often wron
 
 - [numpy.md](references/numpy.md): arrays that share memory, data types, the layout of points, cells and volumes, and `Modified()`
 - [rendering.md](references/rendering.md): OpenGL and headless machines, drawing off screen, lights and camera, scenes that a browser draws
-- [mcp.md](references/mcp.md): adding the VTK MCP server
 - `scripts/polydata.py`: a mesh from NumPy arrays that shares its points, with the checks VTK leaves out. Copy what you need.
 
 Checked with VTK 9.7. Much of the NumPy interface is newer than most examples and answers online.

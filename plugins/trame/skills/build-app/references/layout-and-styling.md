@@ -23,6 +23,8 @@ Below a breakpoint, a drawer lies over the page and closes at a press outside it
 
 - Use Vuetify for controls, and `html.Div` with classes for arrangement and text. `VCard`, `VRow` and `VCol` bring looks and spacing of their own.
 - Classes are named `block__element`, such as `labeled-slider__header`. Avoid inline `style=`, except for values that follow state.
+- A toggle keeps one icon and is highlighted when on; its label says what the next press does.
+- A message about something no longer in view goes in a snackbar. A failure that the user can retry shows where they started it.
 - An icon button has a tooltip and the same text as `aria-label`: `ActionButton` does both.
 
 ## CSS
@@ -34,7 +36,7 @@ Below a breakpoint, a drawer lies over the page and closes at a press outside it
 
 ## Themes
 
-`ui/themes.py` holds the palettes, as Vuetify, the CSS and the 3D view need the same colors. The browser switches the theme and sets `is_dark_theme`, which the server follows for the view's background. To remember a user's choice, keep it in `localStorage` with a small script, and apply it in `client.ClientTriggers(mounted=...)`.
+`ui/themes.py` holds the palettes, as Vuetify, the CSS and the 3D view need the same colors. The browser owns the theme (`ui/theme_storage.py`): it keeps the choice in `localStorage`, applies it when the page opens, and mirrors it into `is_dark_theme`, which the server follows for the view's background. Were the server to own it, page and view would disagree after a reload. Keep other choices of one browser, such as panel sizes, the same way.
 
 ## A look to start from
 

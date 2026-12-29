@@ -21,7 +21,9 @@ class SurfaceController:
                 name.has_edges: self._on_edges_change,
             }
         )
-        self._on_shape_change(self._state.data.amplitude, self._state.data.frequency)
+        self._on_shape_change(
+            amplitude=self._state.data.amplitude, frequency=self._state.data.frequency
+        )
 
     def reset(self) -> None:
         """Back to the defaults; the change handlers do the rest."""

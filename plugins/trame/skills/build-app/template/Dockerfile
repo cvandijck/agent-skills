@@ -1,9 +1,9 @@
 # Apache serves the page, and wslink's launcher starts a process per browser session, as one trame
 # process shares its state between all its browsers. Layers run from what changes least to most.
-# Pin both images by digest and let Dependabot bump them.
-FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
+# Both images are pinned by digest; let Dependabot bump them.
+FROM astral/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
-FROM public.ecr.aws/docker/library/ubuntu:24.04
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 
 # The server never draws, so it needs no OpenGL, but VTK's render window crashes without libX11.
 RUN apt-get update \
@@ -13,7 +13,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_DEV=1 UV_PYTHON=/usr/bin/python3.12 \
+ENV PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_DEV=1 UV_PYTHON=/usr/bin/python3.12 \
     PATH="/app/.venv/bin:$PATH"
 
 # Dependencies in a layer of their own, rebuilt only when uv.lock changes

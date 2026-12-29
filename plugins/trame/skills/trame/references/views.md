@@ -39,9 +39,10 @@ The template of the `trame:build-app` skill has both, in `controller/view.py`.
 
 ## What the browser does not do as you expect
 
-- **Cells scramble** into spikes when their arrays are 64-bit `long` or `vtkIdType`, as those made from NumPy on Linux are and those of some filters, such as `vtkCutter`. Call `cells.ConvertTo32BitStorage()`.
+- **Cells scramble** into spikes when their arrays are 64-bit `long` or `vtkIdType`, as those made from NumPy on Linux are and those of some filters, such as `vtkCutter`. Convert NumPy arrays with `array_type=VTK_LONG_LONG`, and call `cells.ConvertTo32BitStorage()` on those of a filter.
 - **No default light**: turn off `AutomaticLightCreation` and add a light.
 - **Python observers** on the interactor don't run: the interaction is in the browser. Use the view's events, or JavaScript.
 - **VTK widgets**, such as orientation axes, need `view.register_vtk_object(widget)`.
 - **Sizes in pixels**, such as of points, lines and text, are in the screen's pixels: multiply by `window.devicePixelRatio` for equal sizes everywhere.
+- **A new size** is drawn only 100 ms after the last change, and the old frame is stretched until then. The CSS of the template (`viewport.css`) keeps its proportions.
 - **Touch**: use `vtkInteractorStyleMultiTouchCamera` for pinch and pan, and the CSS `touch-action: none` on the canvas.

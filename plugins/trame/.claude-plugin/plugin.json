@@ -5,5 +5,8 @@
   "author": {
     "name": "Christophe Van Dijck"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": [
+    "general"
+  ]
 }

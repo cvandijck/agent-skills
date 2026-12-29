@@ -42,7 +42,9 @@ Without it, filters return their old output, and `GetBounds()` its old values.
 |---|---|---|
 | `float32`, `float64` | the same | `float32` halves what is stored and sent; VTK's own sources use it |
 | `bool` | raises `TypeError` | use `uint8` |
-| `int64` | `long` on Linux, `long long` on Windows | fine in one process, but not in a 32-bit browser: see [rendering.md](rendering.md) |
+| `int64` | `long` on Linux, `long long` on Windows | a 32-bit browser reads `long` scrambled: pass `array_type=VTK_LONG_LONG` (`vtkmodules.util.vtkConstants`) |
+
+Convert all arrays through one function of your own, which chooses the type and refuses what can't be shared, such as `share_array` in `scripts/polydata.py`. `data_model` has no say over the type.
 
 ## Layout
 

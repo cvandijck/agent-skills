@@ -3,7 +3,8 @@
 import re
 from pathlib import Path
 
-CSS_PATH = Path(__file__).parent / 'assets' / 'css'
+ASSETS_PATH = Path(__file__).parent / 'assets'
+CSS_PATH = ASSETS_PATH / 'css'
 
 
 def read_stylesheet() -> str:

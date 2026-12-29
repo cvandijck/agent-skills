@@ -27,7 +27,7 @@ What `Render()` would do does not happen, and the browser runs a 32-bit VTK:
 
 - Add a light and call `renderer.AutomaticLightCreationOff()`: VTK makes its default light at the first `Render()`.
 - Call `ResetCamera()` once the scene has something in it, and `ResetCameraClippingRange()` after it changes size, or parts are cut off.
-- Call `cells.ConvertTo32BitStorage()` on cells made from NumPy and on those of filters that give `vtkIdTypeArray`, such as `vtkCutter`. As 64-bit `long` or `vtkIdType` they arrive scrambled, which looks like spikes. `ConvertToSmallestStorage()` skips those made from NumPy.
+- 64-bit integers of the types `long` and `vtkIdType` arrive scrambled; in cells, that looks like spikes. It does not show when the server runs on Windows. Convert NumPy's as `long long` ([numpy.md](numpy.md)), and call `cells.ConvertTo32BitStorage()` on cells of filters that give `vtkIdTypeArray`, such as `vtkCutter`.
 - Observers in Python don't see the user's mouse and keys.
 
 ## Look and speed

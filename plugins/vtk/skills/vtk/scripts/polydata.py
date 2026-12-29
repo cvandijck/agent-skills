@@ -7,8 +7,12 @@ from collections.abc import Mapping, Sequence
 
 import numpy as np
 from vtkmodules.util.numpy_support import numpy_to_vtk
-from vtkmodules.vtkCommonCore import vtkPoints
+from vtkmodules.util.vtkConstants import VTK_LONG_LONG, VTK_UNSIGNED_LONG_LONG
+from vtkmodules.vtkCommonCore import vtkDataArray, vtkPoints
 from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
+
+
+LONG_LONG_TYPES = {np.int64: VTK_LONG_LONG, np.uint64: VTK_UNSIGNED_LONG_LONG}
 
 
 def build_polydata(
@@ -40,11 +44,12 @@ def build_polydata(
     return polydata
 
 
-def share_array(array: np.ndarray):
+def share_array(array: np.ndarray) -> vtkDataArray:
     """A VTK array on the memory of `array`, which VTK would copy if it is not contiguous."""
     if not array.flags.c_contiguous:
         raise ValueError('Only a C-contiguous array can be shared: use np.ascontiguousarray')
-    return numpy_to_vtk(array)
+    # Left to itself, numpy_to_vtk uses `long` on Linux, which a browser's 32-bit VTK scrambles.
+    return numpy_to_vtk(array, array_type=LONG_LONG_TYPES.get(array.dtype.type))
 
 
 def build_cells(faces: Sequence[np.ndarray], num_points: int) -> vtkCellArray:
@@ -54,9 +59,7 @@ def build_cells(faces: Sequence[np.ndarray], num_points: int) -> vtkCellArray:
         raise ValueError(f'The faces use points that are not among the {num_points}')
     offsets = np.concatenate([[0], np.cumsum(sizes)]).astype(np.int64)
     cells = vtkCellArray()
-    cells.SetData(numpy_to_vtk(offsets), numpy_to_vtk(connectivity))
-    # Smaller, and a browser's 32-bit VTK can't read the 64-bit arrays that NumPy gives.
-    cells.ConvertTo32BitStorage()
+    cells.SetData(share_array(offsets), share_array(connectivity))
     return cells
 
 

@@ -1,6 +1,6 @@
 # The VTK MCP server
 
-[Kitware/vtk-mcp](https://github.com/Kitware/vtk-mcp) answers questions about VTK's API and checks Python code against it, from data extracted from VTK. The owner adds it, as it runs other people's code on their machine.
+[Kitware/vtk-mcp](https://github.com/Kitware/vtk-mcp) answers questions about VTK's API and checks Python code against it, from data extracted from VTK. The owner adds it, as it runs other people's code on their machine. This plugin does not start it: wherever the server isn't running, every session would begin with a failed connection.
 
 With Docker or Podman, which has the data included:
 

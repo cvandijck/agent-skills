@@ -11,7 +11,8 @@ from my_app.state import AppState
 from my_app.ui.components.action_button import ActionButton
 from my_app.ui.components.surface_panel import SurfacePanel
 from my_app.ui.style import read_stylesheet
-from my_app.ui.themes import THEMES
+from my_app.ui.theme_storage import apply_stored_theme, build_theme_script, toggle_theme
+from my_app.ui.themes import build_vuetify_themes
 
 TITLE = 'My App'
 
@@ -20,13 +21,15 @@ class AppLayout(VAppLayout):
     def __init__(
         self, server: Server, config: AppConfig, state: AppState, controller: AppController
     ) -> None:
-        theme = {'defaultTheme': config.default_theme, 'themes': THEMES}
+        theme = {'defaultTheme': config.default_theme, 'themes': build_vuetify_themes()}
         super().__init__(server, vuetify_config={'theme': theme})
         server.state.trame__title = TITLE
         layout = state.layout.name
 
         with self:
             client.Style(read_stylesheet())
+            build_theme_script()
+            client.ClientTriggers(mounted=apply_stored_theme(layout.is_dark_theme))
             with v3.VAppBar(density='compact', flat=True, border=True):
                 ActionButton(
                     icon='mdi-menu',
@@ -38,9 +41,7 @@ class AppLayout(VAppLayout):
                 ActionButton(
                     icon='mdi-theme-light-dark',
                     label=f"{layout.is_dark_theme} ? 'Light theme' : 'Dark theme'",
-                    # Vuetify switches in the browser; the state tells the server's 3D view.
-                    click=f'$vuetify.theme.toggle(); {layout.is_dark_theme} = '
-                    f'!{layout.is_dark_theme}',
+                    click=toggle_theme(layout.is_dark_theme),
                 )
             # Under the breakpoint the drawer lies over the page, and a press beside it closes it.
             with v3.VNavigationDrawer(

@@ -9,7 +9,7 @@ from vtkmodules.vtkRenderingCore import vtkProp
 from my_app.config import AppConfig
 from my_app.render_engine import RenderEngine
 from my_app.state import AppState
-from my_app.ui.themes import convert_hex_to_rgb, get_viewport_color
+from my_app.ui.themes import convert_hex_to_rgb, get_theme_colors
 
 
 class ViewController:
@@ -63,6 +63,6 @@ class ViewController:
                 )
 
     def _on_theme_change(self, is_dark_theme: bool) -> None:
-        color = convert_hex_to_rgb(get_viewport_color(is_dark_theme))
+        color = convert_hex_to_rgb(get_theme_colors(is_dark_theme).viewport)
         self._render_engine.renderer.SetBackground(*color)
         self.update()

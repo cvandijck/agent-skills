@@ -14,7 +14,7 @@ For how trame itself works, use the `trame:trame` skill, and for VTK the `vtk:vt
 ## Start a new app
 
 1. **Know what the app shows**: its data, its main view, and what a user changes. Ask only for what the request leaves open.
-2. **Copy** `template/` to the project, or into it when there already is a repository: keep its `pyproject.toml`, tooling and docs, and merge the dependencies in.
+2. **Copy** `template/` into the project's repository: keep its `pyproject.toml`, tooling and docs, and merge the dependencies in. For a new repository, propose to make it from [cookiecutter-python](https://github.com/cvandijck/cookiecutter-python) first, which brings the tooling and way of working.
 3. **Rename** `my_app`, `my-app`, `MY_APP_` and `My App` everywhere, the folder under `src/`, `docker/` and `Dockerfile` included. Done when `grep -rniE 'my.?app' .` finds nothing.
 4. **Run it** before changing more: `uv sync`, `uv run <name>`, and look at the page.
 5. **Replace the demo**, which is `surface.py`, `controller/surface.py`, `ui/components/surface_panel.py`, `SurfaceActor` and `SurfaceState`. Without 3D, also remove `render_engine.py`, `controller/view.py` and the VTK dependencies.

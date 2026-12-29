@@ -56,6 +56,11 @@ v3.VSlider(
 
 `index` can also be the variable of a `v_for`.
 
+## Sliders and typed numbers
+
+- A slider's `end` event, for work to do once it rests, comes only from a pointer. For the keyboard, add `raw_attrs=['@keyup.arrow-left.arrow-right.arrow-up.arrow-down.home.end.page-up.page-down="..."']`.
+- An input bound to state loses what is being typed when anything else on the page changes, as the old value is drawn over it. Then set its value when it mounts and after a change, instead of binding it.
+
 ## Your own components
 
 Subclass a widget, and build the children in `with self:`. Take state keys as arguments, so the component works for any state.

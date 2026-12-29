@@ -46,4 +46,4 @@ plot.bind_changes({
 
 ## Reserved keys
 
-`trame__title` and `trame__favicon` set the browser tab, and `trame__busy` is true while the server works, such as for a progress bar: `v_show=('trame__busy',)`.
+`trame__title` and `trame__favicon` set the browser tab, and `trame__busy` is true while the server works, such as for a progress bar: `v_show=('trame__busy',)`. `trame__template_error` is the Vue template shown when the connection is lost.

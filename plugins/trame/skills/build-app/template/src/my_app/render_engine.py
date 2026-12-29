@@ -7,7 +7,8 @@ import numpy as np
 # Registers the OpenGL classes; without it vtkRenderWindow is an empty base class.
 import vtkmodules.vtkRenderingOpenGL2  # noqa: F401
 from vtkmodules.util.numpy_support import numpy_to_vtk
-from vtkmodules.vtkCommonCore import vtkPoints
+from vtkmodules.util.vtkConstants import VTK_LONG_LONG
+from vtkmodules.vtkCommonCore import vtkDataArray, vtkPoints
 from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
 from vtkmodules.vtkInteractionStyle import vtkInteractorStyleMultiTouchCamera
 from vtkmodules.vtkRenderingCore import (
@@ -18,6 +19,18 @@ from vtkmodules.vtkRenderingCore import (
     vtkRenderWindow,
     vtkRenderWindowInteractor,
 )
+
+
+def ndarray_to_vtkarray(array: np.ndarray) -> vtkDataArray:
+    """A VTK array on the memory of `array`. Convert every array through this function.
+
+    Raises:
+        ValueError: If the array is not C-contiguous: VTK would silently copy it.
+    """
+    if not array.flags.c_contiguous:
+        raise ValueError('VTK can only share a C-contiguous array')
+    # The browser's 32-bit VTK scrambles 64-bit integers of the type `long`, VTK's choice on Linux.
+    return numpy_to_vtk(array, array_type=VTK_LONG_LONG if array.dtype == np.int64 else None)
 
 
 class RenderEngine:
@@ -62,12 +75,9 @@ class SurfaceActor(vtkActor):
 
     def __init__(self, points: np.ndarray, faces: np.ndarray) -> None:
         self._points = vtkPoints()
-        self._points.SetData(numpy_to_vtk(points))
-        offsets = np.arange(0, faces.size + 1, faces.shape[1])
+        self._points.SetData(ndarray_to_vtkarray(points))
         cells = vtkCellArray()
-        cells.SetData(numpy_to_vtk(offsets), numpy_to_vtk(faces.ravel()))
-        # NumPy's 64-bit integers arrive scrambled in the browser's 32-bit VTK.
-        cells.ConvertTo32BitStorage()
+        cells.SetData(faces.shape[1], ndarray_to_vtkarray(faces.ravel()))
         polydata = vtkPolyData()
         polydata.SetPoints(self._points)
         polydata.SetPolys(cells)

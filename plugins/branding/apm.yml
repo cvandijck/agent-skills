@@ -1,0 +1,10 @@
+name: branding
+version: 0.1.0
+description: "Show a project to the world: make a promo video of a web app from a scripted recording."
+author: Christophe Van Dijck
+license: MIT
+targets: [claude]
+includes: auto
+dependencies:
+  apm: []
+  mcp: []

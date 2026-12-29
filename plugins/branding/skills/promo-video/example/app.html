@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Example app</title>
+<style>
+    body { margin: 0; height: 100vh; display: flex; font: 16px system-ui, sans-serif;
+           background: #14161c; color: #e6e8ef }
+    aside { width: 320px; padding: 32px; background: #1d2029 }
+    label { display: block; margin-bottom: 32px }
+    input { width: 100%; accent-color: #f2a541 }
+    button { padding: 10px 20px; border: 1px solid #f2a541; border-radius: 6px;
+             background: none; color: inherit; font: inherit }
+    main { flex: 1; display: grid; place-items: center }
+    #shape { width: 220px; height: 220px; background: #5fb3a1 }
+</style>
+<aside>
+    <label>Roundness <input id="round" type="range" min="0" max="50" value="0"></label>
+    <button id="color">Change color</button>
+</aside>
+<main><div id="shape"></div></main>
+<script>
+    const shape = document.getElementById('shape');
+    document.getElementById('round').oninput = (event) => {
+        shape.style.borderRadius = `${event.target.value}%`;
+    };
+    document.getElementById('color').onclick = () => { shape.style.background = '#c8566b'; };
+</script>
+</html>

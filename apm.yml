@@ -17,3 +17,5 @@ marketplace:
       source: ./plugins/way-of-working
     - name: general
       source: ./plugins/general
+    - name: branding
+      source: ./plugins/branding

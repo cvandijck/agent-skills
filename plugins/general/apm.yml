@@ -1,6 +1,6 @@
-name: skill-maintenance
+name: general
 version: 0.1.0
-description: "Skill maintenance: change the skills of this marketplace from within any project."
+description: "General skills for every project: change one of your own skills from wherever you are."
 author: Christophe Van Dijck
 license: MIT
 targets: [claude]

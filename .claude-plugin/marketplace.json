@@ -12,10 +12,10 @@
       "source": "./plugins/way-of-working"
     },
     {
-      "name": "skill-maintenance",
-      "description": "Skill maintenance: change the skills of this marketplace from within any project.",
+      "name": "general",
+      "description": "General skills for every project: change one of your own skills from wherever you are.",
       "version": "0.1.0",
-      "source": "./plugins/skill-maintenance"
+      "source": "./plugins/general"
     }
   ],
   "allowCrossMarketplaceDependenciesOn": [

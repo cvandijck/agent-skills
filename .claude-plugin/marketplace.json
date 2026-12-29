@@ -16,6 +16,12 @@
       "description": "General skills for every project: change one of your own skills from wherever you are.",
       "version": "0.1.0",
       "source": "./plugins/general"
+    },
+    {
+      "name": "branding",
+      "description": "Show a project to the world: make a promo video of a web app from a scripted recording.",
+      "version": "0.1.0",
+      "source": "./plugins/branding"
     }
   ],
   "allowCrossMarketplaceDependenciesOn": [

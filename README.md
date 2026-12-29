@@ -7,6 +7,8 @@ Christophe's personal agent skills, kept in one place and installed in every pro
 | `way-of-working` | `/way-of-working:next` picks the session's work, `/way-of-working:auto-review` reviews a pull request, `/way-of-working:wrap-up` records what a session settled |
 | `general` | `/general:improve-skill` changes a skill of any plugin here, from within any project, and opens the pull request |
 | `branding` | `/branding:promo-video` makes promo videos of a web app from scripted recordings, and keeps their storyboards in the project's docs |
+| `trame` | `/trame:trame` explains how trame works, `/trame:build-app` starts a trame app from a template and says where its parts go |
+| `vtk` | `/vtk:vtk` covers VTK from Python: NumPy arrays, rendering, and looking up the API |
 
 The `way-of-working` skills work with the labels, documents and release steps of projects made from [cookiecutter-python](https://github.com/cvandijck/cookiecutter-python). In other repositories they use what is there.
 
@@ -21,7 +23,11 @@ claude plugin marketplace add cvandijck/agent-skills
 claude plugin install way-of-working@cvandijck
 claude plugin install general@cvandijck
 claude plugin install branding@cvandijck
+claude plugin install trame@cvandijck
+claude plugin install vtk@cvandijck
 ```
+
+`trame` and `vtk` are of use only in projects with trame or VTK: add `--scope project` to install them in one project.
 
 `way-of-working` also installs `mattpocock-skills` from Anthropic's official marketplace. If Claude Code reports that marketplace as missing, run `claude plugin marketplace add anthropics/claude-plugins-official` and install again.
 
@@ -30,7 +36,7 @@ Then turn on auto-update: `/plugin` → **Marketplaces** → `cvandijck`.
 For cloud sessions, once per claude.ai account:
 
 1. Open [Customize > Plugins](https://claude.ai/customize/plugins) and add `mattpocock-skills` from **Discover**. It is not added automatically here.
-2. Choose **Add > Add marketplace**, enter `cvandijck/agent-skills`, then add `way-of-working`, `general` and `branding` from it.
+2. Choose **Add > Add marketplace**, enter `cvandijck/agent-skills`, then add the plugins you want from it.
 3. Turn on **Sync automatically** for the marketplace.
 
 ## Change a skill

@@ -1,0 +1,45 @@
+# Layout and styling
+
+## The page
+
+`AppLayout` subclasses `VAppLayout`, which starts empty. `SinglePageLayout` and its kind are quicker for a demo, but bring a toolbar and footer to undo.
+
+- **Title bar**: what belongs to the whole app.
+- **Drawer**: the controls, in tabs when there are many. The drawer stands still and each panel scrolls.
+- **Main**: the view, with its tools in a column beside it, so they never cover it.
+
+Vuetify places bars and drawers in the order they are created: one that comes first gets the full width or height.
+
+Below a breakpoint, a drawer lies over the page and closes at a press outside it. `mobile_breakpoint` moves that point; Vuetify's own is 1280 pixels, which many laptop windows are under.
+
+## Components or CSS
+
+| Question | Goes in |
+|---|---|
+| Which controls are there, and what do they do? | the component (Python) |
+| Does it look different by state? | a class bound to state in the component, its look in CSS |
+| Colors, sizes, spacing, type | CSS |
+| Is a piece used twice? | a component of its own, such as `ActionButton` |
+
+- Use Vuetify for controls, and `html.Div` with classes for arrangement and text. `VCard`, `VRow` and `VCol` bring looks and spacing of their own.
+- Classes are named `block__element`, such as `labeled-slider__header`. Avoid inline `style=`, except for values that follow state.
+- An icon button has a tooltip and the same text as `aria-label`: `ActionButton` does both.
+
+## CSS
+
+- One file per part of the page, imported in `app.css`; what parts share is in `base.css`. `style.py` puts them in the page, so no file needs serving.
+- Sizes and derived colors are tokens in `variables.css`, used as `var(--...)`.
+- Vuetify's theme colors, `--v-theme-*`, exist on the themed elements and not on `:root`. A token made from them on `:root` is empty.
+- Win from Vuetify's rules with a more specific selector, such as `.action-btn.v-btn.v-btn--icon`, rather than `!important`.
+
+## Themes
+
+`ui/themes.py` holds the palettes, as Vuetify, the CSS and the 3D view need the same colors. The browser switches the theme and sets `is_dark_theme`, which the server follows for the view's background. To remember a user's choice, keep it in `localStorage` with a small script, and apply it in `client.ClientTriggers(mounted=...)`.
+
+## A look to start from
+
+Flat and calm, and free to change: hairlines and space between parts rather than shadows and cards, one accent color that means "selected" or "on", small muted section labels, and numbers in a monospace font.
+
+## Small screens
+
+Prefer CSS media or container queries over other widgets for phones. Check that nothing scrolls sideways at 360 pixels, and use `dvh` rather than `vh` for heights, as a phone's browser bars take part of `vh`.

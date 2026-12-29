@@ -1,0 +1,21 @@
+/* Sizes and colors as tokens; the palettes themselves are in ui/themes.py */
+:root {
+    --font-size: 13px;
+    --font-size-sm: 12px;
+    --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+    --space-sm: 4px;
+    --space-md: 8px;
+    --space-xl: 16px;
+    --size-action: 32px;
+    --size-action-icon: 20px;
+    --border-radius: 6px;
+}
+
+/* Vuetify sets --v-theme-* on the themed element and on each overlay, not on :root: colors made
+   from them belong here, or they are empty. */
+.v-theme--dark,
+.v-theme--light {
+    --color-text-muted: rgba(var(--v-theme-on-surface), 0.6);
+    --color-hairline: rgba(var(--v-theme-on-surface), 0.12);
+    --color-hover: rgba(var(--v-theme-on-surface), 0.06);
+}

@@ -1,0 +1,23 @@
+{
+  "configuration": {
+    "host": "127.0.0.1",
+    "port": 9000,
+    "endpoint": "launcher",
+    "sessionURL": "ws://USE_HOST/proxy?sessionId=${id}&path=ws",
+    "proxy_file": "/home/app/run/sessions.txt",
+    "log_dir": "/home/app/run/logs",
+    "timeout": 60,
+    "fields": ["sessionURL", "secret", "id"]
+  },
+  "resources": [{ "host": "127.0.0.1", "port_range": [9001, 9100] }],
+  "properties": {},
+  "apps": {
+    "trame": {
+      "cmd": [
+        "my-app", "--server",
+        "--host", "${host}", "--port", "${port}", "--authKey", "${secret}"
+      ],
+      "ready_line": "App running at"
+    }
+  }
+}

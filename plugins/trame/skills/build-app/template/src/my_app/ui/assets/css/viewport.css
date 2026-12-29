@@ -1,0 +1,22 @@
+/* The 3D view and the column of tools beside it */
+.workspace {
+    display: flex;
+    height: 100%;
+}
+
+.viewport {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* Otherwise the page scrolls under a finger that turns the scene */
+.viewport canvas {
+    touch-action: none;
+}
+
+.viewport-toolbar {
+    flex: none;
+    padding: var(--space-md) 0;
+    border-left: 1px solid var(--color-hairline);
+    background: rgb(var(--v-theme-surface));
+}

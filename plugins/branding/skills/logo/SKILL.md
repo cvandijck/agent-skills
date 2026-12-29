@@ -1,6 +1,6 @@
 ---
 name: logo
-description: Design the logo of an app or project, and draw every file it needs from one script - mark, wordmark, browser tab icon, app icons, README logo. Use to explore logo directions or accent colors, to change a logo, or to add an icon file that is missing.
+description: Design the logo of an app or project, and draw every file it needs from one script - mark, wordmark, browser tab icon, app icons, README logo. Use to explore logo directions or accent colors, to change a logo, or to add a logo file that is missing.
 ---
 
 # Logo

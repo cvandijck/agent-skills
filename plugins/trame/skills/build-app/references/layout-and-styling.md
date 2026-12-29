@@ -34,6 +34,32 @@ Below a breakpoint, a drawer lies over the page and closes at a press outside it
 - Vuetify's theme colors, `--v-theme-*`, exist on the themed elements and not on `:root`. A token made from them on `:root` is empty.
 - Win from Vuetify's rules with a more specific selector, such as `.action-btn.v-btn.v-btn--icon`, rather than `!important`.
 
+## Icons
+
+Vuetify brings Material Design Icons: `VIcon('mdi-magnify')`. A name that it lacks shows nothing, without an error. To choose or draw icons, use the `branding:button-icons` skill when it is installed.
+
+`VIcon` puts any other name on its element as CSS classes, so an SVG of your own works wherever an icon name does: `ActionButton(icon='own-icon own-icon--slice', ...)`. Fill it through a mask, so that it takes the button's color:
+
+```css
+.v-icon.own-icon {
+    width: 1em;
+    height: 1em;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+```
+
+Add a rule per icon to the page's stylesheet, made in `style.py` from the files in `ui/assets/icons/`:
+
+```python
+def build_icon_css(name: str) -> str:
+    svg = (ASSETS_PATH / 'icons' / f'{name}.svg').read_bytes()
+    uri = 'data:image/svg+xml;base64,' + base64.b64encode(svg).decode()
+    return f'.own-icon--{name} {{ --icon: url("{uri}"); }}'
+```
+
+Set the variable there, not `mask-image`: the `mask` of the shared rule would reset that, and the icon becomes a filled square. For a toggle, add `:aria-pressed="..."` to the button's `raw_attrs` and give `.action-btn[aria-pressed='true']` the accent.
+
 ## Themes
 
 `ui/themes.py` holds the palettes, as Vuetify, the CSS and the 3D view need the same colors. The browser owns the theme (`ui/theme_storage.py`): it keeps the choice in `localStorage`, applies it when the page opens, and mirrors it into `is_dark_theme`, which the server follows for the view's background. Were the server to own it, page and view would disagree after a reload. Keep other choices of one browser, such as panel sizes, the same way.

@@ -19,7 +19,7 @@
     },
     {
       "name": "branding",
-      "description": "Show a project to the world: its logo and icons, the animation of its splash screen, and promo videos from scripted recordings.",
+      "description": "Show a project to the world: its logo, the icons on its buttons, the animation of its splash screen, and promo videos from scripted recordings.",
       "version": "0.3.0",
       "source": "./plugins/branding"
     },

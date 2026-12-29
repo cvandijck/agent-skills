@@ -1,6 +1,6 @@
 # agent-skills
 
-Christophe's personal agent skills, kept in one place and installed in every project as [Claude Code plugins](https://code.claude.com/docs/en/plugins/install.md). [APM](https://microsoft.github.io/apm/) generates the plugin and marketplace manifests from the `apm.yml` files. APM can't express dependencies between Claude plugins, so those are in `claude-extras.json`, which `make pack` adds to the manifests.
+Christophe's personal agent skills, kept in one place and installed in every project as [Claude Code plugins](https://code.claude.com/docs/en/plugins/install.md). [APM](https://microsoft.github.io/apm/) generates the plugin and marketplace manifests from the `apm.yml` files. APM can't express dependencies between Claude plugins or their display names, so those are in `claude-extras.json`, which `make pack` adds to the manifests.
 
 | Plugin | Skills |
 | --- | --- |

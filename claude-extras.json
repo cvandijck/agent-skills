@@ -5,7 +5,7 @@
   "plugins": {
     "branding": { "dependencies": ["general"] },
     "trame": { "dependencies": ["general"] },
-    "vtk": { "dependencies": ["general"] },
+    "vtk": { "displayName": "VTK", "dependencies": ["general"] },
     "way-of-working": {
       "dependencies": [
         "general",

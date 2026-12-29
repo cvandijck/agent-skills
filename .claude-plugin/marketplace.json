@@ -32,7 +32,7 @@
     {
       "name": "vtk",
       "description": "Use VTK from Python: NumPy arrays and shared memory, rendering with or without a display, and API lookup.",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "source": "./plugins/vtk",
       "displayName": "VTK"
     }

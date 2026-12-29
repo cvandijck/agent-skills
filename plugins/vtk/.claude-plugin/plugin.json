@@ -1,6 +1,6 @@
 {
   "name": "vtk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Use VTK from Python: NumPy arrays and shared memory, rendering with or without a display, and API lookup.",
   "author": {
     "name": "Christophe Van Dijck"

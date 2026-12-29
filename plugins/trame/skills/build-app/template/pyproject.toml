@@ -1,0 +1,37 @@
+[build-system]
+requires = ['setuptools>=77']
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = 'my-app'
+version = '0.1.0'
+description = 'A trame app'
+requires-python = '>=3.12'
+dependencies = [
+    'numpy>=2.3',
+    'pydantic>=2.12',
+    'pydantic-settings>=2.11',
+    'trame>=4',
+    'trame-vtklocal>=1.9',
+    'trame-vuetify>=3.3',
+    'vtk>=9.7.2',
+]
+
+[dependency-groups]
+dev = ['playwright', 'pytest', 'ruff']
+
+[project.scripts]
+my-app = 'my_app.__main__:main'
+
+[tool.setuptools.package-data]
+'my_app.ui' = ['assets/**/*']
+
+[tool.uv]
+# VTK declares matplotlib, which this app does not use: a marker that never holds leaves it out.
+override-dependencies = ["matplotlib ; python_version < '0'"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = 'single'

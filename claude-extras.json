@@ -3,8 +3,12 @@
     "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"]
   },
   "plugins": {
+    "branding": { "dependencies": ["general"] },
+    "trame": { "dependencies": ["general"] },
+    "vtk": { "dependencies": ["general"] },
     "way-of-working": {
       "dependencies": [
+        "general",
         { "name": "mattpocock-skills", "marketplace": "claude-plugins-official" }
       ]
     }

@@ -1,0 +1,10 @@
+name: vtk
+version: 0.1.0
+description: "Use VTK from Python: NumPy arrays and shared memory, rendering with or without a display, and API lookup."
+author: Christophe Van Dijck
+license: MIT
+targets: [claude]
+includes: auto
+dependencies:
+  apm: []
+  mcp: []

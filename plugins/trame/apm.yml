@@ -1,0 +1,10 @@
+name: trame
+version: 0.1.0
+description: "Build web apps in Python with trame: how the framework works, and a baseline for new apps."
+author: Christophe Van Dijck
+license: MIT
+targets: [claude]
+includes: auto
+dependencies:
+  apm: []
+  mcp: []

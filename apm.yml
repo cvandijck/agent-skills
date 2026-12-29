@@ -19,3 +19,7 @@ marketplace:
       source: ./plugins/general
     - name: branding
       source: ./plugins/branding
+    - name: trame
+      source: ./plugins/trame
+    - name: vtk
+      source: ./plugins/vtk

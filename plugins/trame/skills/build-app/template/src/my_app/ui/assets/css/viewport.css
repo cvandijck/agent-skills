@@ -1,0 +1,36 @@
+/* The 3D view and the column of tools beside it */
+.workspace {
+    display: flex;
+    height: 100%;
+}
+
+.viewport {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* The view takes its new size at once when the drawer opens, rather than drawing halfway. */
+.v-application .v-main {
+    transition: none;
+}
+
+/* The view draws at a new size only 100 ms after the last change. Until then the last frame keeps
+   its proportions, centered. No transform, which blurs at an odd width; !important, as the widget
+   sets these inline. */
+.viewport canvas {
+    right: -9999px !important;
+    left: -9999px !important;
+    width: auto !important;
+    margin-inline: auto !important;
+    /* Otherwise the page scrolls under a finger that turns the scene */
+    touch-action: none;
+}
+
+.viewport-toolbar {
+    flex: none;
+    padding: var(--space-md) 0;
+    border-left: 1px solid var(--color-hairline);
+    background: rgb(var(--v-theme-surface));
+}

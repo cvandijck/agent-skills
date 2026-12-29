@@ -19,6 +19,7 @@ from look import (
     get_text_image_name,
 )
 from music import render_music
+from app import BRAND
 from project import WORK_DIR_PATH
 from recorder import (
     FPS,
@@ -32,7 +33,7 @@ from recorder import (
     ease,
     get_scene_dir_path,
 )
-from storyboard import BRAND, MUSIC_PATH, SCENES
+from storyboard import MUSIC_PATH, SCENES
 
 # All in frames
 INTRO_LENGTH = NUM_LOGO_FRAMES + 22

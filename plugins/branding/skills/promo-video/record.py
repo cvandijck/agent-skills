@@ -3,9 +3,10 @@
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+from app import prepare_page, run_app
 from project import WORK_DIR_PATH
 from recorder import open_page
-from storyboard import SCENES, prepare_page, run_app
+from storyboard import SCENES
 
 FIRST_PORT = 8300
 # An app and its browser can keep more than one CPU busy.

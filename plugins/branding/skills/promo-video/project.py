@@ -10,10 +10,10 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-# The project's promo folder, which holds storyboard.py; make.sh sets it.
-PROMO_DIR_PATH = Path(os.environ['PROMO_DIR'])
+# The video's own folder, which holds storyboard.py; make.sh sets it.
+VIDEO_DIR_PATH = Path(os.environ['VIDEO_DIR'])
 # Recordings and images; make.sh keeps the folder out of Git.
-WORK_DIR_PATH = PROMO_DIR_PATH / '.work'
+WORK_DIR_PATH = VIDEO_DIR_PATH / '.work'
 
 
 @dataclass(frozen=True)

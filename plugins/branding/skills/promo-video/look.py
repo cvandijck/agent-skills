@@ -3,6 +3,7 @@
 import html
 
 from playwright.sync_api import Page, sync_playwright
+from app import BRAND
 from project import WORK_DIR_PATH
 from recorder import (
     CLOUD_CHROMIUM_PATH,
@@ -11,7 +12,6 @@ from recorder import (
     Text,
     Timeline,
 )
-from storyboard import BRAND
 
 VIDEO_WIDTH, VIDEO_HEIGHT = 1920, 1080
 ART_DIR_PATH = WORK_DIR_PATH / 'art'

@@ -186,7 +186,9 @@ def _add_beat(score: Score, bar: int) -> None:
 
 def render_music(seconds: float, path: Path, source_path: Path | None) -> None:
     """Fit a track to the video, or without one, the piece composed here."""
+    warmth = ''
     if source_path is None:
+        warmth = 'lowpass=f=9000,'  # The sound font is sharp
         source_path = path.with_suffix('.raw.wav')
         # The last chord starts about four seconds before the end, under the closing logo
         num_bars = max(2, round((seconds - 4) / (240 / BPM)) + 1)
@@ -199,7 +201,7 @@ def render_music(seconds: float, path: Path, source_path: Path | None) -> None:
         )
     # Even, at a level for the background, and out with the picture
     filters = (
-        f'highpass=f=35,apad,atrim=0:{seconds},afade=t=in:d=1.2,'
+        f'highpass=f=35,{warmth}apad,atrim=0:{seconds},afade=t=in:d=1.2,'
         f'afade=t=out:st={seconds - 2.5}:d=2.5,loudnorm=I=-19:TP=-2:LRA=9'
     )
     subprocess.run(

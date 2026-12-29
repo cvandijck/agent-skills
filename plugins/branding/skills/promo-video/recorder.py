@@ -111,9 +111,11 @@ class Recorder:
     pointer cost nothing. The pointer, the zoom and the texts are drawn later, by compose.py.
     """
 
-    def __init__(self, name: str, page: Page) -> None:
+    def __init__(self, name: str, page: Page, caption_x: float = WIDTH / 2) -> None:
+        """Start a scene; its captions show around ``caption_x`` unless one says otherwise."""
         self._name = name
         self._page = page
+        self._caption_x = caption_x
         self._dir_path = get_scene_dir_path(name)
         shutil.rmtree(self._dir_path, ignore_errors=True)
         self._dir_path.mkdir(parents=True)
@@ -183,11 +185,16 @@ class Recorder:
         self.hold(seconds)
         self._is_pointer_visible = True
 
-    def show_caption(self, text: str, x: float = WIDTH / 2) -> None:
+    def show_caption(self, text: str, x: float | None = None) -> None:
         """Show a line low in the window, around ``x``, in place of the one before."""
         self.hide_caption()
         self._timeline.texts.append(
-            Text(start=len(self._timeline.frames), num_frames=None, text=text, x=x)
+            Text(
+                start=len(self._timeline.frames),
+                num_frames=None,
+                text=text,
+                x=self._caption_x if x is None else x,
+            )
         )
 
     def hide_caption(self) -> None:

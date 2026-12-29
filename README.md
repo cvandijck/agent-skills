@@ -6,7 +6,7 @@ Christophe's personal agent skills, kept in one place and installed in every pro
 | --- | --- |
 | `way-of-working` | `/way-of-working:next` picks the session's work, `/way-of-working:auto-review` reviews a pull request, `/way-of-working:wrap-up` records what a session settled |
 | `general` | `/general:improve-skill` changes a skill of any plugin here, from within any project, and opens the pull request |
-| `branding` | `/branding:promo-video` makes a promo video of a web app from a scripted recording |
+| `branding` | `/branding:promo-video` makes promo videos of a web app from scripted recordings, and keeps their storyboards in the project's docs |
 
 The `way-of-working` skills work with the labels, documents and release steps of projects made from [cookiecutter-python](https://github.com/cvandijck/cookiecutter-python). In other repositories they use what is there.
 

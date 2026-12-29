@@ -1,0 +1,10 @@
+name: general
+version: 0.1.0
+description: "General skills for every project: change one of your own skills from wherever you are."
+author: Christophe Van Dijck
+license: MIT
+targets: [claude]
+includes: auto
+dependencies:
+  apm: []
+  mcp: []

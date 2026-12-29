@@ -27,6 +27,7 @@ List the icons that the app has, with what each means, from its code. Then, for 
 - **An action** shows what a press does or gives: a camera saves a screenshot, a cube with one face filled shows the side you will look at.
 - **An on/off toggle** keeps one icon for the thing it switches. The accent color shows that it is on, and the label says what the next press does. An icon that swaps can be read as "this is so now" and as "press for this". The eye for visibility is the exception that people know.
 - **A switch between two equals**, such as flat and smooth shading, has no "off". There the icon shows the current one: one drawing of both halves, with the current half filled.
+- **A button that sets a color** is a swatch filled with that color, the largest patch that fits, with a thin outline in the gray of the other icons so that white and black stay visible. It is empty when the things below it have different colors.
 - **A row or a kind of thing** shows what it is. Keep these apart from the icons for actions.
 
 One meaning has one icon in the whole app, and one icon one meaning. Reuse an icon where the same thing shows in another place.

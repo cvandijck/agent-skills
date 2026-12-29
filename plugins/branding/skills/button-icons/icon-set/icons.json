@@ -58,7 +58,7 @@
     {"meaning": "Hidden", "outline": "mdi-eye-off-outline", "solid": "mdi-eye-off"},
     {"meaning": "Show names", "outline": "mdi-label-outline", "solid": "mdi-label"},
     {"meaning": "Appearance, accent color", "outline": "mdi-palette-outline", "solid": "mdi-palette"},
-    {"meaning": "Color of a part", "outline": "mdi-format-color-fill", "solid": "mdi-format-color-fill"},
+    {"meaning": "Color of a part", "outline": "mdi-square-rounded", "solid": "mdi-square-rounded"},
     {"meaning": "Opacity", "outline": "mdi-square-opacity", "solid": "mdi-square-opacity"},
     {"meaning": "Representation", "outline": "mdi-shape-outline", "solid": "mdi-shape"},
     {"meaning": "Line width", "outline": "mdi-vector-line", "solid": "mdi-vector-line"},

@@ -10,11 +10,10 @@ from my_app.controller import AppController
 from my_app.state import AppState
 from my_app.ui.components.action_button import ActionButton
 from my_app.ui.components.surface_panel import SurfacePanel
-from my_app.ui.style import read_stylesheet
+from my_app.ui.splash import build_closed_template
+from my_app.ui.style import TITLE, read_logo_uri, read_stylesheet
 from my_app.ui.theme_storage import apply_stored_theme, build_theme_script, toggle_theme
 from my_app.ui.themes import build_vuetify_themes
-
-TITLE = 'My App'
 
 
 class AppLayout(VAppLayout):
@@ -23,8 +22,10 @@ class AppLayout(VAppLayout):
     ) -> None:
         theme = {'defaultTheme': config.default_theme, 'themes': build_vuetify_themes()}
         super().__init__(server, vuetify_config={'theme': theme})
-        server.state.trame__title = TITLE
         layout = state.layout.name
+        server.state.trame__title = TITLE
+        server.state.trame__favicon = read_logo_uri()
+        server.state.trame__template_error = build_closed_template(layout.is_dark_theme)
 
         with self:
             client.Style(read_stylesheet())

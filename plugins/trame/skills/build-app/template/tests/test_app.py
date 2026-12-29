@@ -3,6 +3,8 @@ import pytest
 from trame.app import get_server
 
 from my_app.app import App
+from my_app.ui.splash import TRAME_PAGE_PATH, build_page
+from my_app.ui.themes import THEMES
 
 
 @pytest.fixture
@@ -34,3 +36,10 @@ def test_reset_restores_the_defaults(app: App) -> None:
 
     assert app.state.surface.data.amplitude == 0.5
     assert get_heights(app).max() == pytest.approx(0.5, abs=0.01)
+
+
+def test_splash_takes_the_place_of_the_loader_of_trame() -> None:
+    """Fails when an upgrade of trame changes the page that the splash goes into."""
+    page = build_page(trame_page=TRAME_PAGE_PATH.read_text(encoding='utf-8'), colors=THEMES['dark'])
+    assert 'class="splash"' in page
+    assert 'loading.tpl' not in page

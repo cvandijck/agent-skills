@@ -13,8 +13,9 @@ src/my_app/
   ui/components/       a widget class per panel, toolbar or repeated piece
   ui/themes.py         the palettes
   ui/theme_storage.py  the theme each browser chose
-  ui/style.py          puts the CSS files in the page
-  ui/assets/           css, and js and icons when there are any
+  ui/splash.py         the screens before the app loads and after the connection closes
+  ui/style.py          puts the CSS files in the page; the title and the logo
+  ui/assets/           css, js, and icons with the logo
 ```
 
 The order in `app.py` matters: state exists before the controllers that listen to it, and controllers before the widgets that call them.

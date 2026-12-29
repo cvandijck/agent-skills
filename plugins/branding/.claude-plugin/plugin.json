@@ -1,6 +1,6 @@
 {
   "name": "branding",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Show a project to the world: its logo, the icons on its buttons, the animation of its splash screen, and promo videos from scripted recordings.",
   "author": {
     "name": "Christophe Van Dijck"

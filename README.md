@@ -6,7 +6,7 @@ Christophe's personal agent skills, kept in one place and installed in every pro
 | --- | --- |
 | `way-of-working` | `/way-of-working:next` picks the session's work, `/way-of-working:auto-review` reviews a pull request, `/way-of-working:wrap-up` records what a session settled |
 | `general` | `/general:improve-skill` changes a skill of any plugin here, from within any project, and opens the pull request |
-| `branding` | `/branding:logo` designs a logo and draws its icon files from a script, `/branding:splash-animation` animates it for a loading screen, `/branding:button-icons` chooses or draws the icons on buttons, `/branding:promo-video` makes promo videos of a web app from scripted recordings, and keeps their storyboards in the project's docs |
+| `branding` | `/branding:logo` designs a logo and draws its icon files from a script, `/branding:splash-animation` animates it for a loading screen, `/branding:button-icons` chooses or draws the icons on buttons, and brings a ready set in outline and solid, `/branding:promo-video` makes promo videos of a web app from scripted recordings, and keeps their storyboards in the project's docs |
 | `trame` | `/trame:trame` explains how trame works, `/trame:build-app` starts a trame app from a template and says where its parts go |
 | `vtk` | `/vtk:vtk` covers VTK from Python: NumPy arrays, rendering, and looking up the API |
 

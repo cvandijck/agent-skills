@@ -1,0 +1,2 @@
+<!-- A sphere: a circle with an equator, its back half dashed. Used as a CSS mask. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-width="1.6" d="M3,12 A9,3.5 0 0 0 21,12"/><path stroke-width="1.6" stroke-dasharray="2 2" d="M3,12 A9,3.5 0 0 1 21,12"/></svg>

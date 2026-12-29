@@ -1,0 +1,2 @@
+<!-- Flat shading: a half-hexagon and a half-circle split down the middle, the faceted half filled. Used as a CSS mask. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,3 L4.21,7.5 L4.21,16.5 L12,21 Z"/><path fill="none" stroke="black" stroke-width="2" stroke-linejoin="round" d="M12,3 L4.21,7.5 L4.21,16.5 L12,21 M12,3 A9,9 0 0 1 12,21 M12,3 V21"/></svg>

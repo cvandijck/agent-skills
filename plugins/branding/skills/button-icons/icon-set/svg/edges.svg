@@ -1,0 +1,2 @@
+<!-- Edges: a triangle divided into four, as in a mesh. Used as a CSS mask: only the opacity counts. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M12 3.5 2.8 20h18.4zM7.4 11.8h9.2L12 20z"/></svg>

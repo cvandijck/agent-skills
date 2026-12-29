@@ -18,6 +18,7 @@ import io
 import json
 import tarfile
 import urllib.request
+from functools import cache
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -42,7 +43,9 @@ body { margin: 0; }
 """
 
 
+@cache
 def open_mdi() -> tarfile.TarFile:
+    """The set, opened once: finding its files takes a while."""
     if not MDI_PATH.exists():
         with urllib.request.urlopen(MDI_URL, timeout=60) as response:
             content = response.read()
@@ -51,9 +54,9 @@ def open_mdi() -> tarfile.TarFile:
     return tarfile.open(fileobj=io.BytesIO(MDI_PATH.read_bytes()))
 
 
-def read_member(mdi: tarfile.TarFile, name: str) -> bytes:
+def read_member(name: str) -> bytes:
     try:
-        file = mdi.extractfile(f'package/{name}')
+        file = open_mdi().extractfile(f'package/{name}')
     except KeyError:
         file = None
     if file is None:
@@ -63,8 +66,7 @@ def read_member(mdi: tarfile.TarFile, name: str) -> bytes:
 
 def search(words: list[str]) -> None:
     """Whole words first, so that `plane` is not every airplane; parts of words if there are none."""
-    with open_mdi() as mdi:
-        icons = json.loads(read_member(mdi, 'meta.json'))
+    icons = json.loads(read_member('meta.json'))
     texts = [' '.join([icon['name'], *icon['aliases'], *icon['tags']]).lower() for icon in icons]
     words = [word.lower() for word in words]
     terms = [text.replace('-', ' ').split() for text in texts]
@@ -84,8 +86,7 @@ def search(words: list[str]) -> None:
 def read_icon(icon: str) -> tuple[str, bytes]:
     """The label of an icon and its SVG."""
     if icon.startswith('mdi-'):
-        with open_mdi() as mdi:
-            return icon, read_member(mdi, f'svg/{icon.removeprefix("mdi-")}.svg')
+        return icon, read_member(f'svg/{icon.removeprefix("mdi-")}.svg')
     path = Path(icon)
     return path.stem, path.read_bytes()
 

@@ -1,17 +1,30 @@
 ---
 name: button-icons
-description: Choose or draw the icons on an app's buttons, toggles, menus and rows, so that they read as one set. Use when a control needs an icon, when an icon is unclear or used twice, or when the icon set lacks one. For the app's own logo and tab icon, use branding:logo.
+description: Choose, copy or draw the icons on an app's buttons, toggles, menus and rows, so that they read as one set. Brings a ready icon set for technical and 3D apps, in outline and solid. Use when an app needs icons, when an icon is unclear or used twice, or when the icon set lacks one. For the app's own logo and tab icon, use branding:logo.
 ---
 
 # Button icons
 
 An app has one icon set, and every icon looks as if it came from it. Pick from the set where you can; draw one only for what it lacks. The scripts here use [Material Design Icons](https://pictogrammers.com/library/mdi/) (MDI), which Vuetify brings; in an app with another set, keep that set and follow the same steps.
 
+## Start from the ready set
+
+`icon-set/` has some 70 icons for technical and 3D apps, one per meaning: views, projection, edges, kinds of parts, editing, files, messages. Apps that use it stay consistent with each other. Look at `icon-set/sheet.png` for all of them and `icon-set/sheet-in-place.png` for how they look in toolbars and rows.
+
+1. **Pick one style per app**: outline or solid. Icons where a fill has a meaning, such as the cube face you will look at, and icons made only of lines are the same in both. Outline makes those fills stand out most; solid is heavier and reads well at small sizes. The owner chooses, from the sheets. An app that has a style keeps it.
+2. **See the names**: `uv run icon_set.py list` gives the meaning of each icon and its name in both styles.
+3. **Copy the set's own drawings** to the app's assets: `uv run icon_set.py copy outline <folder>`. Their file names are the same in both styles. The `mdi-` icons come with Vuetify; for an app without them, add `--with-mdi`. Keep only the files that the app uses.
+4. **Put them on the buttons** as under "Put it on the button" below.
+
+The view icons show X on the left and Y on the right, as an isometric view from the (+, +, +) corner does, with Z up. Give the app that isometric view, or swap the two files.
+
+When the app needs an icon that the set lacks, follow the steps below. When other apps would need it too, offer the owner to add it to the set: its SVGs in `icon-set/svg/`, a line in `icon-set/icons.json`, and `uv run icon_set.py sheets`.
+
 ## 1. Know what the icon has to say
 
 List the icons that the app has, with what each means, from its code. Then, for the new control:
 
-- **An action** shows what a press does or gives: a camera saves a screenshot, a filled plane shows the side you will look at.
+- **An action** shows what a press does or gives: a camera saves a screenshot, a cube with one face filled shows the side you will look at.
 - **An on/off toggle** keeps one icon for the thing it switches. The accent color shows that it is on, and the label says what the next press does. An icon that swaps can be read as "this is so now" and as "press for this". The eye for visibility is the exception that people know.
 - **A switch between two equals**, such as flat and smooth shading, has no "off". There the icon shows the current one: one drawing of both halves, with the current half filled.
 - **A row or a kind of thing** shows what it is. Keep these apart from the icons for actions.

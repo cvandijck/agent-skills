@@ -1,0 +1,2 @@
+<!-- A group: corner brackets around a dot and a small square. Used as a CSS mask. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" d="M3,8V3H8 M16,3H21V8 M21,16V21H16 M8,21H3V16 M10,3H14 M21,10V14 M14,21H10 M3,14V10"/><circle cx="9.5" cy="9.5" r="2.5"/><rect x="12" y="12" width="5" height="5" rx="0.5"/></svg>

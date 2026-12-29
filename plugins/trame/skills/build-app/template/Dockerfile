@@ -29,13 +29,15 @@ RUN python -m trame_vtklocal.wasm download \
     && python -m trame.tools.www --client-type vue3 --output /app/www \
     && rm -r www/__trame_vtklocal_*/wasm* www/__trame_vtklocal_wasm \
     && find .venv/lib/python3.12/site-packages/trame_vtklocal/module/serve/wasm* -type f \
-        ! -path '*/wasm32/*/vtk-wasm.tgz' -exec truncate --size 0 {} + \
-    && sed -i 's#<title>.*</title>#<title>My App</title>#' www/index.html
+        ! -path '*/wasm32/*/vtk-wasm.tgz' -exec truncate --size 0 {} +
 
 COPY . .
 RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
     --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-editable
+
+# Apache serves the page, not the app: put the splash screen, title and icon in it here
+RUN python -m my_app.ui.splash www/index.html
 
 RUN useradd --create-home app
 USER app

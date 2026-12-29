@@ -7,6 +7,7 @@ from my_app.config import AppConfig
 from my_app.controller import AppController
 from my_app.state import AppState
 from my_app.ui.layout import AppLayout
+from my_app.ui.splash import add_splash_route
 
 
 class App:
@@ -18,3 +19,4 @@ class App:
         self.layout = AppLayout(
             server=self.server, config=self.config, state=self.state, controller=self.controller
         )
+        add_splash_route(server=self.server, default_theme=self.config.default_theme)

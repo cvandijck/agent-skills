@@ -47,3 +47,5 @@ plot.bind_changes({
 ## Reserved keys
 
 `trame__title` and `trame__favicon` set the browser tab, and `trame__busy` is true while the server works, such as for a progress bar: `v_show=('trame__busy',)`. `trame__template_error` is the Vue template shown when the connection is lost.
+
+State reaches the page only once it is connected. Before that, the browser shows trame's own title, icon and loader; to replace those, see `references/splash.md` of the `trame:build-app` skill.

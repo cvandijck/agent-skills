@@ -27,7 +27,7 @@ Write the script in the video's `README.md`: who the video is for, the message, 
 
 For the project's first video, copy `example/app.py` and replace its parts:
 
-- `BRAND`: the app's own colors, fonts and logo. Use the app's loading animation as the logo when it has one.
+- `BRAND`: the app's own colors, fonts and logo. Use the app's loading animation as the logo when it has one; the `branding:splash-animation` skill makes one.
 - `run_app` and `prepare_page`: how to start the app, and how to bring it to where every scene starts.
 
 Then write the video's `storyboard.py`, after `example/tour/storyboard.py`:

@@ -15,3 +15,5 @@ marketplace:
   packages:
     - name: way-of-working
       source: ./plugins/way-of-working
+    - name: skill-maintenance
+      source: ./plugins/skill-maintenance

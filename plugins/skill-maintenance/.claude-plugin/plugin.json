@@ -1,0 +1,9 @@
+{
+  "name": "skill-maintenance",
+  "version": "0.1.0",
+  "description": "Skill maintenance: change the skills of this marketplace from within any project.",
+  "author": {
+    "name": "Christophe Van Dijck"
+  },
+  "license": "MIT"
+}

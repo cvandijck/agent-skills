@@ -1,0 +1,10 @@
+name: skill-maintenance
+version: 0.1.0
+description: "Skill maintenance: change the skills of this marketplace from within any project."
+author: Christophe Van Dijck
+license: MIT
+targets: [claude]
+includes: auto
+dependencies:
+  apm: []
+  mcp: []

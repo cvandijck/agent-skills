@@ -10,6 +10,12 @@
       "description": "Way of working: pick a session's work, review a pull request, wrap up a session.",
       "version": "0.2.0",
       "source": "./plugins/way-of-working"
+    },
+    {
+      "name": "skill-maintenance",
+      "description": "Skill maintenance: change the skills of this marketplace from within any project.",
+      "version": "0.1.0",
+      "source": "./plugins/skill-maintenance"
     }
   ],
   "allowCrossMarketplaceDependenciesOn": [

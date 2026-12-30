@@ -34,6 +34,8 @@ Take the first rule that gives a candidate:
 6. A `ready` issue in a later milestone, earliest milestone first and ranked as in rule 4, then one without a milestone.
 7. The `needs-refinement` issue rule 6 would rank first.
 
+A `needs-refinement` issue too large for one pull request, with no sub-issues yet, is planned instead of refined, with the `way-of-working:plan` skill. Its opening line is "Plan #230".
+
 A pull request labelled `on-hold` is set aside: it is never a candidate, whatever its checks, conflicts or comments. A merge conflict counts as needs work on any other pull request, also on one that waits on the owner. Without one, a pull request waiting on the owner's review or merge is the owner's work, not the session's.
 
 ## 3. Answer

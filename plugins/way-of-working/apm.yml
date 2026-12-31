@@ -1,6 +1,6 @@
 name: way-of-working
-version: 0.4.0
-description: "Way of working: plan new work, pick a session's work, review a pull request, wrap up a session."
+version: 0.5.0
+description: "Way of working: plan new work, pick a session's work, describe and review a pull request, wrap up a session."
 author: Christophe Van Dijck
 license: MIT
 targets: [claude]

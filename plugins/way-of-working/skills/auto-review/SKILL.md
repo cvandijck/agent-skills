@@ -58,7 +58,7 @@ Then place each refactor:
 
 ## 3. Fix and refactor
 
-Fix every Standards finding, run the repository's checks (`make pre-commit`) and tests, commit as `fix: follow <rule> (auto-review)` or under the type the fix fits. Then make each refactor that needs no asking, in a commit of its own of type `refactor`, with the behavior unchanged and the tests passing, and add it to "Beyond the issue" in the pull request's description. Push.
+Fix every Standards finding, run the repository's checks (`make pre-commit`) and tests, commit as `fix: follow <rule> (auto-review)` or under the type the fix fits. Then make each refactor that needs no asking, in a commit of its own of type `refactor`, with the behavior unchanged and the tests passing, and add it to "Beyond the issue" in the pull request's description. Push, and bring the rest of the description up to date with the `way-of-working:pr-description` skill.
 
 ## 4. Post
 

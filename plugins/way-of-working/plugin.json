@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Christophe Van Dijck"
+  },
+  "description": "Way of working: plan new work, pick a session's work, describe and review a pull request, wrap up a session.",
+  "license": "MIT",
+  "name": "way-of-working",
+  "version": "0.5.1"
+}

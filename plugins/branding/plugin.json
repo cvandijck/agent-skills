@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Christophe Van Dijck"
+  },
+  "description": "Show a project to the world: its logo, the icons on its buttons, the animation of its splash screen, and promo videos from scripted recordings.",
+  "license": "MIT",
+  "name": "branding",
+  "version": "0.4.2"
+}

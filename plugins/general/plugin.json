@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Christophe Van Dijck"
+  },
+  "description": "General skills for every project: change one of your own skills from wherever you are.",
+  "license": "MIT",
+  "name": "general",
+  "version": "0.1.1"
+}

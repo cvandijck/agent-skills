@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Christophe Van Dijck"
+  },
+  "description": "Use VTK from Python: NumPy arrays and shared memory, rendering with or without a display, and API lookup.",
+  "license": "MIT",
+  "name": "vtk",
+  "version": "0.1.2"
+}

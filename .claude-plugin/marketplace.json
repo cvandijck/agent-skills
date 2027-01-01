@@ -8,31 +8,31 @@
     {
       "name": "way-of-working",
       "description": "Way of working: plan new work, pick a session's work, describe and review a pull request, wrap up a session.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": "./plugins/way-of-working"
     },
     {
       "name": "general",
       "description": "General skills for every project: change one of your own skills from wherever you are.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/general"
     },
     {
       "name": "branding",
       "description": "Show a project to the world: its logo, the icons on its buttons, the animation of its splash screen, and promo videos from scripted recordings.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "source": "./plugins/branding"
     },
     {
       "name": "trame",
       "description": "Build web apps in Python with trame: how the framework works, and a baseline for new apps.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "source": "./plugins/trame"
     },
     {
       "name": "vtk",
       "description": "Use VTK from Python: NumPy arrays and shared memory, rendering with or without a display, and API lookup.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": "./plugins/vtk",
       "displayName": "VTK"
     }

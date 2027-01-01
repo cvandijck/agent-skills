@@ -1,6 +1,6 @@
 # agent-skills
 
-Christophe's personal agent skills, kept in one place and installed in every project as [Claude Code plugins](https://code.claude.com/docs/en/plugins/install.md). [APM](https://microsoft.github.io/apm/) generates the plugin and marketplace manifests from the `apm.yml` files. APM can't express dependencies between Claude plugins or their display names, so those are in `claude-extras.json`, which `make pack` adds to the manifests.
+Christophe's personal agent skills, kept in one place and installed in every project as [Claude Code plugins](https://code.claude.com/docs/en/plugins/install.md). [Hermes Agent](https://github.com/NousResearch/hermes-agent) installs them too, as [Agent Plugins](https://agent-plugins.org). [APM](https://microsoft.github.io/apm/) generates the plugin and marketplace manifests from the `apm.yml` files. APM can't express dependencies between Claude plugins or their display names, so those are in `claude-extras.json`, which `make pack` adds to the manifests.
 
 | Plugin | Skills |
 | --- | --- |
@@ -39,6 +39,17 @@ For cloud sessions, once per claude.ai account:
 1. Open [Customize > Plugins](https://claude.ai/customize/plugins) and add `mattpocock-skills` from **Discover**. It is not added automatically here.
 2. Choose **Add > Add marketplace**, enter `cvandijck/agent-skills`, then add `general` and the other plugins you want from it. Unlike on a computer, `general` is not added automatically here, and without it the others do not load.
 3. Turn on **Sync automatically** for the marketplace.
+
+## Install in Hermes
+
+Install each plugin you want from its folder:
+
+```console
+hermes plugins install cvandijck/agent-skills/plugins/general --enable
+hermes plugins install cvandijck/agent-skills/plugins/vtk --enable
+```
+
+Hermes reads each folder's `plugin.json`, which has no dependencies: add `general` yourself, and for `way-of-working` the `grilling` and `domain-modeling` skills of `mattpocock-skills`. The skills are written for Claude Code, so a step that relies on it may not work in Hermes.
 
 ## Change a skill
 
